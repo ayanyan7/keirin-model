@@ -1,0 +1,6 @@
+pandas
+pyarrow
+lightgbm
+scikit-learn
+beautifulsoup4
+lxml

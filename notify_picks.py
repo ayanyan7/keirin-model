@@ -20,7 +20,7 @@ p["close"] = p.a_sale_to.map(to_dt)
 p = p[p.close.notna()]
 p = p[(p.close > now + dt.timedelta(minutes=5)) & (p.close <= now + dt.timedelta(hours=WINDOW_H))]
 if p.empty: print("NO_PICKS"); sys.exit()
-lines = [f"【競輪 候補 {now.strftime('%m/%d %H:%M')}時点】各100円・2車単。画面のオッズが下限以上なら買う"]
+lines = [f"【競輪 候補 {now.strftime('%m/%d %H:%M')}時点】各100円・2車単。画面オッズが「下限以上 かつ 12倍以下」のときだけ買う"]
 for _, x in p.iterrows():
     lines.append(f"{x.a_vel_name}{x.race_num}R 締切{x.a_sale_to} {x.deme}（{x.a_name}→{x.b_name}） 下限{x.buy_if_odds_ge}倍（今{x.odds}）")
 print("\n".join(lines))

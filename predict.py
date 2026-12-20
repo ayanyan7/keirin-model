@@ -70,7 +70,7 @@ if __name__ == "__main__":
     p["fair"] = 1 / p.pr; p["ev"] = p.pr * p.odds
     sel = p[(p.ev >= th) & (p.odds <= cap)].sort_values(["a_start", "a_vel_name", "race_num", "ev"], ascending=[True, True, True, False])
     out = sel[["a_vel_name", "race_num", "a_start", "a_sale_to", "deme", "a_name", "b_name", "odds", "fair", "pr", "ev", "a_narabi", "a_all_votes"]].copy()
-    out["buy_if_odds_ge"] = (out.fair * th).round(1)
+    out["buy_if_odds_ge"] = (out.fair * 1.02).round(1)  # 購入時の下限は選別閾値(1.05)より緩い1.02
     out["fair"] = out.fair.round(1); out["pr"] = out.pr.round(3); out["ev"] = out.ev.round(2)
     pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500)
     print(f"{day}: {df.groupby(['vel','race_num']).ngroups} races scanned, {len(out)} candidates (EV>={th}, odds<={cap})")

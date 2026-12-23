@@ -24,3 +24,10 @@ lines = [f"【競輪 候補 {now.strftime('%m/%d %H:%M')}時点】各100円・2�
 for _, x in p.iterrows():
     lines.append(f"{x.a_vel_name}{x.race_num}R 締切{x.a_sale_to} {x.deme}（{x.a_name}→{x.b_name}） 下限{x.buy_if_odds_ge}倍（今{x.odds}）")
 print("\n".join(lines))
+# 予約用（機械可読）: SCHEDULE 場コード レース番号 締切HH:MM
+seen=set()
+for _, x in p.iterrows():
+    key=(x.vel, x.race_num)
+    if key in seen: continue
+    seen.add(key)
+    print(f"SCHEDULE {x.vel} {x.race_num} {x.a_sale_to}")

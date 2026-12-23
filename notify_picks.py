@@ -31,3 +31,7 @@ for _, x in p.iterrows():
     if key in seen: continue
     seen.add(key)
     print(f"SCHEDULE {x.vel} {x.race_num} {x.a_sale_to}")
+# 待機指示: 一番近い締切のレース（締切8分前の時刻）
+first = p.sort_values("close").iloc[0]
+t = (first.close - dt.timedelta(minutes=8)).strftime("%H:%M")
+print(f"WAIT_UNTIL {t} {first.vel} {first.race_num} {day}")

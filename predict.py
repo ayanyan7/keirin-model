@@ -45,7 +45,7 @@ def race_rows(day, vel, rn):
             c3=a["third_count"], cout=a["out_rank_count"], gear=a["gear_ratio"], pmark=marks[car - 1] if car - 1 < len(marks) else None,
             win_imp=win_imp.get(car), narabi=narabi, sale_to=box.get("sale_to_at_string"), start=box.get("race_start_at_string"), all_votes=ri.get("all_votes", {}).get("nirentan")))
     orows = [dict(open_day=day, vel=vel, race_num=rn, deme=k, odds=o, hit=0) for k, o in tan.items()]
-    return pd.DataFrame(rows), pd.DataFrame(orows)
+    return pd.DataFrame(rows), pd.DataFrame(orows, columns=["open_day", "vel", "race_num", "deme", "odds", "hit"])
 
 if __name__ == "__main__":
     day = sys.argv[1]; th = float(sys.argv[2]) if len(sys.argv) > 2 else 1.05; cap = float(sys.argv[3]) if len(sys.argv) > 3 else 12
@@ -60,6 +60,7 @@ if __name__ == "__main__":
             dfs.append(d); ods.append(o)
     if not dfs: print("no races"); sys.exit()
     df = pd.concat(dfs); odf = pd.concat(ods)
+    if odf.empty: print(f"{day}: {df.groupby(['vel','race_num']).ngroups} races scanned, no odds yet"); sys.exit()
     df["event_type"] = df.event.map(F.event_type)
     df["cls_s"] = df.cls.str.replace("Ｓ", "S").str.replace("Ａ", "A").str.replace("Ｌ", "L").str.replace("１", "1").str.replace("２", "2").str.replace("３", "3")
     df["gear"] = pd.to_numeric(df.gear, errors="coerce")
